@@ -5,18 +5,18 @@
 const SUBMISSION_FORM_URL = 'https://wj.qq.com/s2/28926367/5xce/';
 const C=(q,o,a,m=false)=>({type:'choice',q,o,a,m,points:4});const F=(q,a,unordered=false)=>({type:'fill',q,a,unordered,points:4});
 const questions=[
-C('cdd和任在4am同队时间为',['2024年春','2024年秋','2025年春','2025年秋'],[1]),
+C('咚咚和小任在4am同队时间为',['2024年春','2024年秋','2025年春','2025年秋'],[1]),
 C('“我令令令申申申申申跑步机不能并排放”对应的视频bgm是',['解药','愿与愁','玻璃','噩梦'],[0]),
-C('wjz早起把拍摄提前，是为了几点直播去ob cdd的比赛',['七点','六点','八点','七点半'],[2]),
+C('小任早起把拍摄提前，是为了几点直播去ob 咚咚的比赛',['七点','六点','八点','七点半'],[2]),
 C('小任和咚咚爬雪山穿的冲锋衣是什么颜色',['紫色','蓝色','白色','橙色'],[0,3],true),
 C('咚任在一起跳手势舞的时候，谁躺在他们后面？',['沫竹','wyy','mingskr','gap'],[0]),
 C('4am和咚咚一起拍的pld 是在哪个直播间放出来的？',['神森森','95k','野桃','mingskr'],[0]),
 C('小任剪头发花了多少钱？',['87','250','198','52'],[2]),
-C('“cdd敢砂仁！”出自',['同人文','塔罗预测','赛后采访','大家串的'],[1]),
-C('Cdd喝的大牌水是',['农夫山泉','百岁山','怡宝','冰露'],[1]),
-C('wjz平常直播喝的水是',['农夫山泉','百岁山','怡宝','冰露'],[0]),
-F('wjz吃海底捞要点|份贡菜',[['2','两','二']]),
-F('Cdd和wjz和好那天，是|买的单',[['wjz','王嘉周','小任','任']]),
+C('“咚咚敢砂仁！”出自',['同人文','塔罗预测','赛后采访','大家串的'],[1]),
+C('咚咚喝的大牌水是',['农夫山泉','百岁山','怡宝','冰露'],[1]),
+C('小任平常直播喝的水是',['农夫山泉','百岁山','怡宝','冰露'],[0]),
+F('小任吃海底捞要点|份贡菜',[['2','两','二']]),
+F('咚咚和小任和好那天，是|买的单',[['wjz','王嘉周','小任','任']]),
 F('蔡咚咚到新疆那天，|给小任发消息说自己忘记吃饭肚子饿了',[['3:46','3点46','3点46分','03:46']]),
 F('两个人的同款衣服，|是波点，|是条纹',[['cdd','咚咚','蔡咚咚','蔡冬冬'],['wjz','王嘉周','小任','任']]),
 F('举例：小任和咚咚一起爬了|、|和|等',[['四姑娘山'],['青城山'],['萨武雪山']],true),
@@ -30,7 +30,7 @@ F('咚咚为了凑满减点了|包辣椒油，小任为了省配送费把|换成
 F('小任说|要在重要的场合喝',[['椰子水']]),
 F('咚咚念礼物的时候，把真爱钻戒念成|钻戒',[['dr','dr钻戒']]),
 F('咚咚推荐的咖啡是|，小任推荐的咖啡是|',[['乳酸菌美式不加糖','乳酸菌美式无糖'],['可可黑巧美式不加糖','可可黑巧美式无糖']]),
-{type:'open',q:'分析0.5+0.5=1理论',points:0},{type:'open',q:'wjz：“我的眼泪不会骗人”“以前什么样现在就什么样” cdd：“以前的证据不会骗人，那就是最真实的我们” 出自什么语境？什么时候？表达了作者什么感情？',points:0},{type:'open',q:'“让蔡冬冬快去休息”是从谁的手机里面放出来的？那天发生了什么事情？列举三条。',points:0},{type:'open',q:'“每天说一句你是最棒的”运用于什么场景？',points:0},{type:'open',q:'“我要吃烤冷面”后面应该接什么？',points:0}];
+{type:'open',q:'分析0.5+0.5=1理论',points:0},{type:'open',q:'小任：“我的眼泪不会骗人”“以前什么样现在就什么样” 咚咚：“以前的证据不会骗人，那就是最真实的我们” 出自什么语境？什么时候？表达了作者什么感情？',points:0},{type:'open',q:'“让蔡冬冬快去休息”是从谁的手机里面放出来的？那天发生了什么事情？列举三条。',points:0},{type:'open',q:'“每天说一句你是最棒的”运用于什么场景？',points:0},{type:'open',q:'“我要吃烤冷面”后面应该接什么？',points:0}];
 const $=s=>document.querySelector(s);const el=(tag,text)=>{let e=document.createElement(tag);if(text!==undefined)e.textContent=text;return e};let graded=false,started=false,deadline=0,ticker=null;const LIMIT=25*60*1000;
 function startExam(){if(!started){started=true;deadline=Date.now()+LIMIT;$('#intro').hidden=true;$('#rules').hidden=false;$('#quiz').hidden=false;$('#startButton').textContent='返回试卷 →';ticker=setInterval(tick,250)}show('exam');tick()}
 function tick(){if(!started||graded)return;const n=Math.max(0,Math.ceil((deadline-Date.now())/1000));const t=String(Math.floor(n/60)).padStart(2,'0')+':'+String(n%60).padStart(2,'0');for(const id of ['clock','floatingClock']){const e=$('#'+id);e.textContent='剩余 '+t;e.classList.toggle('urgent',n<=300)}if(n===0){if($('#confirm').open)$('#confirm').close();show('exam');grade(true)}}
