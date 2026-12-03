@@ -29,7 +29,7 @@ F('“你们|团建拉我干嘛啊”',[['4am']]),
 F('咚咚为了凑满减点了|包辣椒油，小任为了省配送费把|换成了|',[['10','十'],['红薯'],['紫薯']]),
 F('小任说|要在重要的场合喝',[['椰子水']]),
 F('咚咚念礼物的时候，把真爱钻戒念成|钻戒',[['dr','dr钻戒']]),
-F('咚咚喝的咖啡是|，小任喝的咖啡是|',[['乳酸菌美式不加糖','乳酸菌美式无糖'],['可可黑巧美式不加糖','可可黑巧美式无糖']]),
+F('咚咚推荐的咖啡是|，小任推荐的咖啡是|',[['乳酸菌美式不加糖','乳酸菌美式无糖'],['可可黑巧美式不加糖','可可黑巧美式无糖']]),
 {type:'open',q:'分析0.5+0.5=1理论',points:0},{type:'open',q:'“我舍不得他不陪我了”出自什么语境？什么时候？表达了作者什么感情？',points:0},{type:'open',q:'“让蔡冬冬快去休息”是从谁的手机里面放出来的？那天发生了什么事情？列举三条。',points:0},{type:'open',q:'“每天说一句你是最棒的”运用于什么场景？',points:0},{type:'open',q:'“我要吃烤冷面”后面应该接什么？',points:0}];
 const $=s=>document.querySelector(s);const el=(tag,text)=>{let e=document.createElement(tag);if(text!==undefined)e.textContent=text;return e};let graded=false,started=false,deadline=0,ticker=null;const LIMIT=25*60*1000;
 function startExam(){if(!started){started=true;deadline=Date.now()+LIMIT;$('#intro').hidden=true;$('#rules').hidden=false;$('#quiz').hidden=false;$('#startButton').textContent='返回试卷 →';ticker=setInterval(tick,250)}show('exam');tick()}
